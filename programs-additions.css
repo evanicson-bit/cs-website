@@ -1,0 +1,556 @@
+/* ==========================================================
+   PROGRAMS PAGE — ADDITIONAL CSS
+   Append to: assets/css/main.css
+   Consistent with BZU CS shared design system
+   ========================================================== */
+
+
+/* ==========================================================
+   PROGRAMS PAGE BANNER
+   ========================================================== */
+.prog-page-banner {
+  background: url('assets/images/books.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 46px 50px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.prog-page-banner::before {
+  display: none;
+}
+.prog-banner-inner {
+  position: relative;
+  z-index: 1;
+}
+.prog-banner-title {
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+.prog-banner-sub {
+  color: rgba(255,255,255,.78);
+  font-size: 14.5px;
+  margin: 0 0 24px;
+  max-width: 600px;
+}
+/* Quick-jump anchor pills in banner */
+.prog-banner-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.prog-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.28);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: background var(--transition), border-color var(--transition);
+}
+.prog-jump-pill:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.prog-jump-pill i { font-size: 13px; }
+
+
+/* ==========================================================
+   PROGRAMS STATS BAR
+   ========================================================== */
+.prog-stats-bar {
+  background: var(--primary);
+  padding: 0;
+  border-bottom: 3px solid var(--accent);
+}
+.prog-stat-item {
+  padding: 18px 10px;
+  border-right: 1px solid rgba(255,255,255,.12);
+}
+.prog-stat-item:last-child { border-right: none; }
+.prog-stat-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--accent-light);
+  line-height: 1;
+}
+.prog-stat-label {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(255,255,255,.65);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-top: 4px;
+}
+
+
+/* ==========================================================
+   PROGRAMS MAIN LAYOUT
+   ========================================================== */
+#programs-main {
+  padding: 55px 0 70px;
+  background: var(--bg-light);
+}
+
+
+/* ==========================================================
+   CATEGORY SECTION WRAPPER
+   ========================================================== */
+.prog-category-section {
+  margin-bottom: 60px;
+}
+.prog-category-section:last-of-type { margin-bottom: 0; }
+
+/* Category header row */
+.prog-category-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--border-color);
+}
+.prog-category-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.prog-category-icon-wrap i { font-size: 22px; color: #fff; }
+/* Icon colour variants */
+.prog-icon-teal  { background: #0d7a6b; }
+.prog-icon-gold  { background: var(--accent); }
+.prog-icon-dark  { background: var(--primary-dark); }
+
+.prog-category-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 5px;
+}
+.prog-category-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   PROGRAM CARD (standard)
+   ========================================================== */
+.prog-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.prog-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+.prog-card-wide { height: auto; } /* graduate cards stretch to content */
+
+/* Card head colour strips */
+.prog-card-head {
+  padding: 22px 22px 18px;
+  position: relative;
+}
+.prog-head-blue   { background: linear-gradient(135deg, var(--primary) 0%, #005599 100%); }
+.prog-head-teal   { background: linear-gradient(135deg, #0d7a6b 0%, #0a9b86 100%); }
+.prog-head-indigo { background: linear-gradient(135deg, #2d3a8c 0%, #4a56c0 100%); }
+
+.prog-card-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  border-radius: 3px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+/* "NEW" tag inside badge */
+.prog-badge-new span {
+  background: #27ae60;
+  color: #fff;
+  font-size: 9px;
+  border-radius: 2px;
+  padding: 1px 5px;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+
+.prog-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+.prog-card-abbr {
+  font-size: 12.5px;
+  color: rgba(255,255,255,.7);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+/* Card body */
+.prog-card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.prog-card-intro {
+  font-size: 13.5px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* Detail list */
+.prog-detail-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.prog-detail-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: #444;
+  padding: 7px 0;
+  border-bottom: 1px dotted rgba(0,0,0,.08);
+  line-height: 1.5;
+}
+.prog-detail-list li:last-child { border-bottom: none; }
+.prog-detail-list li i {
+  color: var(--accent);
+  font-size: 14px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  width: 16px;
+}
+.prog-detail-list li strong {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 1px;
+}
+
+/* Subjects pills */
+.prog-subjects-wrap {
+  margin: 4px 0 18px;
+}
+.prog-subjects-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.prog-subjects-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.prog-subjects-pills span {
+  font-size: 11.5px;
+  background: rgba(0,51,102,.07);
+  color: var(--primary);
+  border: 1px solid rgba(0,51,102,.12);
+  border-radius: 20px;
+  padding: 3px 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: background var(--transition), color var(--transition);
+}
+.prog-card:hover .prog-subjects-pills span {
+  background: rgba(0,51,102,.11);
+}
+
+/* Card action buttons */
+.prog-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.prog-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--primary);
+  color: #fff;
+  border: 2px solid var(--primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+.prog-btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+.prog-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+  white-space: nowrap;
+}
+.prog-btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+}
+.prog-btn-primary i,
+.prog-btn-outline i { font-size: 13px; }
+
+
+/* ==========================================================
+   DOCTORAL PROGRAM CARD (special wide layout)
+   ========================================================== */
+.prog-card-doctoral {
+  border-top: 4px solid var(--primary-dark);
+}
+.prog-card-doctoral:hover { transform: translateY(-3px); }
+
+/* Left panel */
+.prog-doctoral-panel {
+  background: linear-gradient(160deg, var(--primary-dark) 0%, #004080 100%);
+  padding: 32px 28px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.prog-doctoral-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+.prog-doctoral-abbr {
+  font-size: 13px;
+  color: rgba(255,255,255,.65);
+  font-weight: 600;
+  letter-spacing: .05em;
+  margin-bottom: 16px;
+}
+.prog-doctoral-intro {
+  font-size: 13.5px;
+  color: rgba(255,255,255,.8);
+  line-height: 1.7;
+  margin-bottom: 22px;
+  flex: 1;
+}
+.prog-doctoral-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.prog-doctoral-badges span {
+  font-size: 12.5px;
+  color: rgba(255,255,255,.85);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prog-doctoral-badges i {
+  color: var(--accent-light);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Right body */
+.prog-doctoral-body {
+  padding: 28px 28px 24px;
+}
+.prog-doctoral-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--primary);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+
+/* ==========================================================
+   UTILITY BAND (quick resource links)
+   ========================================================== */
+.prog-utility-band {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-top: 50px;
+  box-shadow: var(--shadow-sm);
+}
+.prog-utility-title {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prog-utility-title i { color: var(--accent); font-size: 16px; }
+
+.prog-utility-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.prog-utility-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 7px 14px;
+  transition: background var(--transition), color var(--transition),
+              border-color var(--transition), box-shadow var(--transition);
+  text-decoration: none;
+}
+.prog-utility-links a:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.prog-utility-links a i { font-size: 13px; }
+
+
+/* ==========================================================
+   FOOTER SHARED ADDITIONS (if not already in main.css)
+   ========================================================== */
+.footer-brand-sub {
+  display: block;
+  color: rgba(255,255,255,.5);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+.footer-socials {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+.footer-socials a {
+  display: inline-flex !important;
+  font-size: 17px;
+  color: rgba(255,255,255,.55) !important;
+  transition: color var(--transition);
+}
+.footer-socials a:hover { color: var(--accent-light) !important; }
+
+.footer-contact-item {
+  font-size: 13px;
+  color: rgba(255,255,255,.65);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+  line-height: 1.55;
+}
+.footer-contact-item i {
+  color: var(--accent-light);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.footer-contact-item a { color: rgba(255,255,255,.65); display: inline; }
+.footer-contact-item a:hover { color: var(--accent-light); }
+
+
+/* ==========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================== */
+@media (max-width: 991px) {
+  .prog-doctoral-panel {
+    border-radius: 0;
+    padding: 24px 20px;
+  }
+  .prog-doctoral-body { padding: 20px 20px 20px; }
+  .prog-utility-links { justify-content: flex-start; }
+  .prog-utility-title { margin-bottom: 14px; }
+}
+
+@media (max-width: 767px) {
+  .prog-page-banner { padding: 30px 0 26px; }
+  .prog-banner-title { font-size: 1.55rem; }
+  .prog-stats-bar .prog-stat-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .prog-stats-bar .row .col-6:nth-child(odd)  .prog-stat-item { border-right: 1px solid rgba(255,255,255,.1); }
+  .prog-stats-bar .row .col-6:nth-child(odd):last-child .prog-stat-item { border-right: none; }
+  .prog-category-header { flex-direction: column; gap: 10px; }
+  #programs-main { padding: 32px 0 50px; }
+  .prog-category-section { margin-bottom: 40px; }
+  .prog-card-actions { flex-direction: column; }
+  .prog-btn-primary, .prog-btn-outline { justify-content: center; }
+  .prog-utility-band { padding: 18px 16px; }
+  .prog-doctoral-body .row { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .prog-banner-title { font-size: 1.3rem; }
+  .prog-banner-jumps { gap: 6px; }
+  .prog-jump-pill { font-size: 11.5px; padding: 5px 12px; }
+  .prog-card-head { padding: 16px 16px 14px; }
+  .prog-card-body { padding: 16px 16px 18px; }
+}

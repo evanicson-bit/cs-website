@@ -1,0 +1,532 @@
+/* =========================================================
+   BZU CS NAVBAR
+========================================================= */
+
+:root{
+  --bzu-nav-height: 72px;
+  --bzu-topbar-height: 34px;
+  --bzu-radius: 12px;
+  --bzu-transition: .28s ease;
+}
+
+/* =========================================================
+   GLOBAL FIXES
+========================================================= */
+
+html,
+body{
+  overflow-x: hidden;
+}
+
+#bzu-navbar *,
+#bzu-topbar *{
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+#bzu-topbar{
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8,15,35,.98),
+      rgba(15,32,68,.98)
+    );
+
+  height: var(--bzu-topbar-height);
+  display: flex;
+  align-items: center;
+
+  font-size: 11px;
+  color: rgba(255,255,255,.78);
+
+  border-bottom:
+    1px solid rgba(255,255,255,.06);
+}
+
+.bzu-topbar-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+}
+
+.bzu-topbar-contact,
+.bzu-topbar-links{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.bzu-topbar-contact span{
+  white-space: nowrap;
+}
+
+.bzu-topbar-links a{
+  color: rgba(255,255,255,.72);
+  text-decoration: none;
+  transition: color var(--bzu-transition);
+  white-space: nowrap;
+}
+
+.bzu-topbar-links a:hover{
+  color: var(--accent-light);
+}
+
+.divider{
+  opacity: .35;
+}
+
+/* =========================================================
+   MAIN NAVBAR
+========================================================= */
+
+#bzu-navbar{
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+
+  padding-inline: 50px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(10,20,45,.98),
+      rgba(16,38,82,.97)
+    );
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.18);
+
+  border-bottom:
+    1px solid rgba(255,255,255,.05);
+}
+
+/* =========================================================
+   NAV WRAPPER
+========================================================= */
+
+.bzu-navbar-wrapper{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: var(--bzu-nav-height);
+
+  gap: 18px;
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.bzu-navbar-brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+  flex-shrink: 0;
+
+  text-decoration: none;
+}
+
+.bzu-navbar-brand img{
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.bzu-brand-text{
+  line-height: 1.1;
+}
+
+.bzu-brand-name{
+  display: block;
+
+  color: #fff;
+
+  font-size: .98rem;
+  font-weight: 700;
+
+  letter-spacing: .02em;
+}
+
+.bzu-brand-sub{
+  display: block;
+
+  color: rgba(255,255,255,.7);
+
+  font-size: 10px;
+  letter-spacing: .06em;
+
+  margin-top: 3px;
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.bzu-navbar-menu{
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.bzu-navbar-nav{
+  display: flex;
+  align-items: center;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+
+  gap: 2px;
+
+  flex-wrap: nowrap;
+}
+
+.bzu-nav-item{
+  position: relative;
+}
+
+.bzu-nav-link,
+.bzu-dropdown-toggle{
+  position: relative;
+
+  height: var(--bzu-nav-height);
+
+  padding: 0 13px;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: rgba(255,255,255,.84);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: .05em;
+
+  cursor: pointer;
+
+  transition:
+    color var(--bzu-transition),
+    background var(--bzu-transition);
+}
+
+/* Hover Effect */
+
+.bzu-nav-link::before,
+.bzu-dropdown-toggle::before{
+  content: "";
+
+  position: absolute;
+
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+
+  height: 2px;
+
+  background: var(--accent);
+
+  border-radius: 10px;
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  transition: transform var(--bzu-transition);
+}
+
+.bzu-nav-link:hover,
+.bzu-dropdown-toggle:hover,
+.bzu-nav-item.active .bzu-nav-link{
+  color: #fff;
+}
+
+.bzu-nav-link:hover::before,
+.bzu-dropdown-toggle:hover::before,
+.bzu-nav-item.active .bzu-nav-link::before{
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   DROPDOWNS
+========================================================= */
+
+.bzu-dropdown-menu{
+  position: absolute;
+
+  top: calc(100% + 2px);
+  left: 0;
+
+  min-width: 245px;
+
+  padding: 10px 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12,24,52,.98),
+      rgba(8,18,40,.98)
+    );
+
+  border:
+    1px solid rgba(255,255,255,.06);
+
+  border-top:
+    2px solid var(--accent);
+
+  border-radius:
+    0 0 var(--bzu-radius) var(--bzu-radius);
+
+  box-shadow:
+    0 18px 40px rgba(0,0,0,.24);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform:
+    translateY(10px);
+
+  transition:
+    opacity var(--bzu-transition),
+    transform var(--bzu-transition),
+    visibility var(--bzu-transition);
+
+  z-index: 999;
+}
+
+.bzu-dropdown.open > .bzu-dropdown-menu{
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.bzu-dropdown-menu li{
+  list-style: none;
+}
+
+.bzu-dropdown-menu a{
+  display: block;
+
+  padding: 11px 18px;
+
+  color: rgba(255,255,255,.8);
+
+  font-size: 12.5px;
+  text-decoration: none;
+
+  transition:
+    background var(--bzu-transition),
+    color var(--bzu-transition),
+    padding var(--bzu-transition);
+}
+
+.bzu-dropdown-menu a:hover{
+  background: rgba(255,255,255,.05);
+
+  color: var(--accent-light);
+
+  padding-left: 22px;
+}
+
+/* =========================================================
+   TOGGLE BUTTON
+========================================================= */
+
+.bzu-navbar-toggle{
+  width: 42px;
+  height: 42px;
+
+  display: none;
+
+  border: none;
+  background: transparent;
+
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 5px;
+
+  cursor: pointer;
+
+  padding: 0;
+}
+
+.bzu-navbar-toggle span{
+  width: 24px;
+  height: 2px;
+
+  background: #fff;
+
+  border-radius: 10px;
+
+  transition: var(--bzu-transition);
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 991px){
+
+  #bzu-topbar{
+    display: none;
+  }
+
+  .bzu-navbar-wrapper{
+    min-height: 66px;
+  }
+
+  .bzu-navbar-toggle{
+    display: flex;
+    align-items: center;
+  }
+
+  .bzu-navbar-brand img{
+    height: 42px;
+  }
+
+  .bzu-brand-name{
+    font-size: .9rem;
+  }
+
+  .bzu-brand-sub{
+    font-size: 9px;
+  }
+
+  /* Mobile Menu */
+
+  .bzu-navbar-menu{
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(10,20,45,.99),
+        rgba(6,14,30,.99)
+      );
+
+    border-top:
+      1px solid rgba(255,255,255,.05);
+
+    overflow: hidden;
+
+    max-height: 0;
+
+    transition: max-height .4s ease;
+  }
+
+  .bzu-navbar-menu.active{
+    max-height: 1000px;
+  }
+
+  .bzu-navbar-nav{
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+
+    padding: 10px 0;
+  }
+
+  .bzu-nav-link,
+  .bzu-dropdown-toggle{
+    width: 100%;
+    height: auto;
+
+    padding: 15px 20px;
+
+    justify-content: space-between;
+
+    font-size: 12px;
+  }
+
+  .bzu-nav-link::before,
+  .bzu-dropdown-toggle::before{
+    display: none;
+  }
+
+  /* Mobile Dropdown */
+
+  .bzu-dropdown-menu{
+    position: static;
+
+    min-width: 100%;
+
+    opacity: 1;
+    visibility: visible;
+
+    transform: none;
+
+    display: none;
+
+    background:
+      rgba(255,255,255,.03);
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    padding: 4px 0;
+  }
+
+  .bzu-dropdown.open > .bzu-dropdown-menu{
+    display: block;
+  }
+
+  .bzu-dropdown-menu a{
+    padding:
+      12px 28px;
+  }
+
+}
+
+/* =========================================================
+   SMALL DEVICES
+========================================================= */
+
+@media (max-width: 576px){
+
+  .container{
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .bzu-navbar-brand{
+    gap: 10px;
+  }
+
+  .bzu-brand-name{
+    font-size: .84rem;
+  }
+
+  .bzu-brand-sub{
+    font-size: 8px;
+  }
+
+}

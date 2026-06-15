@@ -1,0 +1,972 @@
+/* ============================================================
+   faculty-section.css
+   Exact visual replication of FAST CFD faculty card design
+   Applied to BZU CS Department faculty data
+   ============================================================ */
+
+/* ── Custom Properties ──────────────────────────────────────── */
+:root {
+  /* Core palette — deep navy matching FAST CFD */
+  --fs-navy:          #002147;
+  --fs-navy-dark:     #001530;
+  --fs-navy-mid:      #003366;
+  --fs-navy-light:    #004080;
+  --fs-gold:          #c8922a;
+  --fs-gold-light:    #f0b429;
+  --fs-gold-pale:     #fdf3dc;
+
+  /* Neutrals */
+  --fs-white:         #ffffff;
+  --fs-off-white:     #f8f9fb;
+  --fs-grey-50:       #f4f6f9;
+  --fs-grey-100:      #eef0f4;
+  --fs-grey-200:      #dee2e8;
+  --fs-grey-300:      #c8cdd6;
+  --fs-grey-500:      #8892a0;
+  --fs-grey-700:      #4a5568;
+  --fs-grey-900:      #1a202c;
+
+  /* Card */
+  --fs-card-bg:       #ffffff;
+  --fs-card-border:   rgba(0, 33, 71, 0.08);
+  --fs-card-radius:   4px;
+  --fs-card-shadow:   0 2px 12px rgba(0, 33, 71, 0.07);
+  --fs-card-shadow-hover: 0 12px 40px rgba(0, 33, 71, 0.15);
+  --fs-card-lift:     -8px;
+
+  /* Image / Avatar */
+  --fs-img-ratio-w:   235;
+  --fs-img-ratio-h:   300;
+
+  /* Overlay */
+  --fs-overlay-bg:    rgba(0, 33, 71, 0.82);
+
+  /* Typography */
+  --fs-font-head:     'Merriweather', Georgia, serif;
+  --fs-font-body:     'Open Sans', Arial, sans-serif;
+
+  /* Transitions — FAST CFD timings */
+  --fs-t-fast:        0.18s ease;
+  --fs-t-base:        0.28s ease;
+  --fs-t-slow:        0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Base Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--fs-font-body);
+  font-size: 15px;
+  color: var(--fs-grey-900);
+  background: var(--fs-white);
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a  { text-decoration: none; color: inherit; }
+
+
+/* ════════════════════════════════════════════════════════════
+   TOP BAR
+   ════════════════════════════════════════════════════════════ */
+.fs-topbar {
+  background: var(--fs-navy-dark);
+  color: rgba(255,255,255,.72);
+  font-size: 12px;
+  padding: 7px 0;
+  line-height: 1;
+}
+
+.fs-topbar-contact i { color: var(--fs-gold-light); margin-right: 4px; }
+.fs-topbar-divider   { margin: 0 12px; opacity: .35; }
+
+.fs-topbar-links { display: flex; gap: 0; }
+.fs-topbar-links a {
+  color: rgba(255,255,255,.65);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .035em;
+  padding: 0 12px;
+  border-left: 1px solid rgba(255,255,255,.15);
+  transition: color var(--fs-t-fast);
+}
+.fs-topbar-links a:first-child { border-left: none; }
+.fs-topbar-links a:hover       { color: var(--fs-gold-light); }
+
+
+/* ════════════════════════════════════════════════════════════
+   NAVBAR
+   ════════════════════════════════════════════════════════════ */
+.fs-navbar {
+  background: var(--fs-navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 2px 16px rgba(0,0,0,.28);
+  border-bottom: 3px solid var(--fs-gold);
+}
+
+/* Brand */
+.fs-navbar-brand { padding: 10px 0; }
+.fs-brand-logo-wrap {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; flex-shrink: 0;
+}
+.fs-brand-logo { width: 38px; height: 38px; object-fit: contain; }
+.fs-brand-text { line-height: 1.2; }
+.fs-brand-name {
+  display: block;
+  font-family: var(--fs-font-head);
+  font-size: .95rem;
+  font-weight: 700;
+  color: #fff;
+}
+.fs-brand-sub {
+  display: block;
+  font-size: 10.5px;
+  color: rgba(255,255,255,.6);
+  letter-spacing: .04em;
+}
+
+/* Nav links */
+.fs-nav-link {
+  color: rgba(255,255,255,.82) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 22px 14px !important;
+  border-bottom: 3px solid transparent;
+  transition: color var(--fs-t-fast), border-color var(--fs-t-fast), background var(--fs-t-fast);
+  position: relative;
+}
+.fs-nav-link:hover,
+.fs-nav-active {
+  color: #fff !important;
+  border-bottom-color: var(--fs-gold) !important;
+  background: rgba(255,255,255,.05);
+}
+
+/* CTA button in nav */
+.fs-nav-cta {
+  background: var(--fs-gold) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border-radius: 3px;
+  padding: 8px 20px !important;
+  border-bottom: none !important;
+  letter-spacing: .06em;
+  margin-left: 8px;
+  transition: background var(--fs-t-fast) !important;
+}
+.fs-nav-cta:hover { background: var(--fs-gold-light) !important; }
+
+/* Dropdown */
+.fs-dropdown {
+  background: var(--fs-navy-dark);
+  border: none;
+  border-top: 3px solid var(--fs-gold);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.32);
+  min-width: 230px;
+  padding: 6px 0;
+}
+.fs-dropdown .dropdown-item {
+  color: rgba(255,255,255,.75);
+  font-size: 12.5px;
+  padding: 8px 20px;
+  transition: background var(--fs-t-fast), color var(--fs-t-fast);
+}
+.fs-dropdown .dropdown-item:hover {
+  background: rgba(255,255,255,.07);
+  color: var(--fs-gold-light);
+}
+.fs-dropdown .dropdown-divider { border-color: rgba(255,255,255,.1); margin: 4px 0; }
+
+/* Toggler */
+.fs-toggler {
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 3px;
+  padding: 6px 10px;
+  color: rgba(255,255,255,.8);
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--fs-t-fast);
+}
+.fs-toggler:hover { border-color: rgba(255,255,255,.6); }
+
+
+/* ════════════════════════════════════════════════════════════
+   PAGE HERO BANNER
+   ════════════════════════════════════════════════════════════ */
+.fs-page-hero {
+  background: linear-gradient(135deg, var(--fs-navy-dark) 0%, var(--fs-navy) 55%, var(--fs-navy-light) 100%);
+  padding: 52px 0 44px;
+  position: relative;
+  overflow: hidden;
+}
+.fs-page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 32px,
+    rgba(255,255,255,.018) 32px,
+    rgba(255,255,255,.018) 64px
+  );
+  pointer-events: none;
+}
+.fs-page-hero::after {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,146,42,.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.fs-hero-inner { position: relative; z-index: 1; }
+
+.fs-hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--fs-gold-light);
+  border: 1px solid rgba(200,146,42,.4);
+  border-radius: 2px;
+  padding: 4px 14px;
+  margin-bottom: 14px;
+}
+.fs-hero-title {
+  font-family: var(--fs-font-head);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+.fs-hero-sub {
+  font-size: 14.5px;
+  color: rgba(255,255,255,.72);
+  max-width: 560px;
+  margin: 0;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   BREADCRUMB
+   ════════════════════════════════════════════════════════════ */
+.fs-breadcrumb-bar {
+  background: var(--fs-grey-50);
+  border-bottom: 1px solid var(--fs-grey-200);
+  padding: 10px 0;
+}
+.fs-breadcrumb { font-size: 12.5px; }
+.fs-breadcrumb .breadcrumb-item a { color: var(--fs-navy); font-weight: 600; }
+.fs-breadcrumb .breadcrumb-item a:hover { color: var(--fs-gold); }
+.fs-breadcrumb .breadcrumb-item.active { color: var(--fs-grey-500); }
+.fs-breadcrumb .breadcrumb-item + .breadcrumb-item::before { color: var(--fs-grey-300); }
+
+
+/* ════════════════════════════════════════════════════════════
+   FACULTY SECTION WRAPPER
+   ════════════════════════════════════════════════════════════ */
+.fs-faculty-section {
+  background: var(--fs-off-white);
+  padding: 64px 50px 80px;
+}
+
+
+/* ── Section Header ─────────────────────────────────────────── */
+.fs-section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.fs-section-header-inner { max-width: 580px; margin: 0 auto 20px; }
+
+.fs-section-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--fs-gold);
+  margin-bottom: 10px;
+}
+.fs-section-title {
+  font-family: var(--fs-font-head);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--fs-navy);
+  margin: 0 0 12px;
+  line-height: 1.25;
+}
+.fs-section-sub {
+  font-size: 14.5px;
+  color: var(--fs-grey-500);
+  margin: 0;
+  line-height: 1.7;
+}
+.fs-section-line {
+  width: 52px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fs-gold), var(--fs-gold-light));
+  border-radius: 2px;
+  margin: 0 auto;
+}
+
+
+/* ── Filter Bar ─────────────────────────────────────────────── */
+.fs-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+
+.fs-filter-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--fs-white);
+  border: 1.5px solid var(--fs-grey-200);
+  border-radius: 3px;
+  color: var(--fs-grey-700);
+  cursor: pointer;
+  font-family: var(--fs-font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  padding: 8px 18px;
+  transition:
+    background var(--fs-t-base),
+    color var(--fs-t-base),
+    border-color var(--fs-t-base),
+    box-shadow var(--fs-t-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fs-filter-btn:hover {
+  border-color: var(--fs-navy);
+  color: var(--fs-navy);
+  background: rgba(0,33,71,.04);
+}
+.fs-filter-btn.active {
+  background: var(--fs-navy);
+  border-color: var(--fs-navy);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0,33,71,.22);
+}
+.fs-filter-btn.active:hover { background: var(--fs-navy-mid); }
+
+.fs-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 0 5px;
+  background: rgba(255,255,255,.2);
+  color: inherit;
+  line-height: 1;
+}
+.fs-filter-btn:not(.active) .fs-filter-count {
+  background: var(--fs-grey-100);
+  color: var(--fs-grey-700);
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   FACULTY GRID
+   Desktop:  4 columns
+   Tablet:   2 columns
+   Mobile:   1 column
+   ════════════════════════════════════════════════════════════ */
+.fs-faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+@media (max-width: 1199px) { .fs-faculty-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+@media (max-width: 991px)  { .fs-faculty-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+@media (max-width: 575px)  { .fs-faculty-grid { grid-template-columns: 1fr; gap: 18px; max-width: 360px; margin: 0 auto; } }
+
+
+/* ════════════════════════════════════════════════════════════
+   FACULTY CARD
+   — Exact replication of FAST CFD card:
+     portrait image (235×300 ratio) + body below + actions
+   ════════════════════════════════════════════════════════════ */
+.fs-card {
+  background: var(--fs-card-bg);
+  border: 1px solid var(--fs-card-border);
+  border-radius: var(--fs-card-radius);
+  box-shadow: var(--fs-card-shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  /* FAST CFD lift + shadow transition */
+  transition:
+    transform var(--fs-t-slow),
+    box-shadow var(--fs-t-slow),
+    border-color var(--fs-t-base);
+  will-change: transform, box-shadow;
+}
+
+/* Hover state — matches FAST CFD upward lift */
+.fs-card:hover {
+  transform: translateY(var(--fs-card-lift));
+  box-shadow: var(--fs-card-shadow-hover);
+  border-color: rgba(0,33,71,.14);
+}
+
+/* On-leave cards: slightly muted */
+.fs-card-leave { opacity: .88; }
+.fs-card-leave:hover { opacity: 1; }
+
+/* Invisible stagger animation */
+.fs-card[data-aos] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow var(--fs-t-slow);
+}
+.fs-card[data-aos].fs-aos-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fs-card[data-aos].fs-aos-visible:hover {
+  transform: translateY(var(--fs-card-lift));
+}
+
+
+/* ── Card Image Wrap ────────────────────────────────────────── */
+/*
+   Exact 235:300 portrait aspect ratio matching FAST CFD images.
+   Images are cropped to fill; hover reveals overlay CTA.
+*/
+.fs-card-img-link {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  /* Padding trick for 235:300 = 127.66% */
+  padding-top: 127.66%;
+  flex-shrink: 0;
+}
+
+.fs-card-img-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Real photo — used when src is valid */
+.fs-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform var(--fs-t-slow);
+}
+.fs-card:hover .fs-card-photo {
+  /* FAST CFD subtle scale on image hover */
+  transform: scale(1.04);
+}
+
+/* Avatar placeholder (same proportions, no image available) */
+.fs-card-avatar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(155deg, var(--fs-navy) 0%, var(--fs-navy-mid) 60%, var(--fs-navy-light) 100%);
+  position: relative;
+  transition: transform var(--fs-t-slow);
+}
+.fs-card:hover .fs-card-avatar { transform: scale(1.03); }
+
+.fs-avatar-initials {
+  font-family: var(--fs-font-head);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.85);
+  letter-spacing: .04em;
+  user-select: none;
+}
+
+/* Monogram pattern overlay on avatar */
+.fs-card-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 18px,
+    rgba(255,255,255,.025) 18px,
+    rgba(255,255,255,.025) 36px
+  );
+}
+
+/* Gold accent line at avatar bottom */
+.fs-card-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--fs-gold), var(--fs-gold-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--fs-t-base);
+}
+.fs-card:hover .fs-card-avatar::after { transform: scaleX(1); }
+
+
+/* ── Image Overlay (FAST CFD hover overlay) ─────────────────── */
+.fs-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--fs-overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--fs-t-base);
+}
+.fs-card:hover .fs-card-img-overlay { opacity: 1; }
+
+.fs-overlay-cta {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border: 1.5px solid rgba(255,255,255,.65);
+  border-radius: 2px;
+  padding: 8px 22px;
+  transform: translateY(10px);
+  transition:
+    transform var(--fs-t-base),
+    background var(--fs-t-fast),
+    border-color var(--fs-t-fast);
+}
+.fs-card:hover .fs-overlay-cta {
+  transform: translateY(0);
+}
+.fs-overlay-cta:hover {
+  background: rgba(255,255,255,.15);
+  border-color: #fff;
+}
+
+
+/* ── Rank Badge ─────────────────────────────────────────────── */
+/*
+   Sits on top of the card image, bottom-left corner.
+   Mirrors FAST CFD's floating designation label.
+*/
+.fs-card-rank-badge {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 0 2px 2px 0;
+  z-index: 2;
+  box-shadow: 2px 2px 8px rgba(0,0,0,.18);
+}
+.fs-rank-professor  { background: var(--fs-navy-dark); }
+.fs-rank-associate  { background: #0d5a8c; }
+.fs-rank-assistant  { background: #1a6b3a; }
+.fs-rank-lecturer   { background: #5a5a6a; }
+
+/* On-study-leave tag */
+.fs-leave-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+  border-radius: 2px;
+  padding: 2px 8px;
+  margin-bottom: 4px;
+}
+
+
+/* ── Card Body ──────────────────────────────────────────────── */
+/*
+   Matching FAST CFD card body:
+   - name as h4 (bold, navy)
+   - designation as h6 (lighter, muted)
+   - email as small link
+   - "HEC approved" label
+   - 2 action buttons flush to bottom
+*/
+.fs-card-body {
+  padding: 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-top: 1px solid var(--fs-grey-100);
+}
+
+/* Name */
+.fs-card-name {
+  font-family: var(--fs-font-head);
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--fs-navy);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+.fs-card-name a {
+  color: inherit;
+  transition: color var(--fs-t-fast);
+}
+.fs-card-name a:hover { color: var(--fs-gold); }
+
+/* Designation */
+.fs-card-designation {
+  font-size: 12.5px;
+  color: var(--fs-grey-500);
+  font-weight: 400;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+/* Meta list */
+.fs-card-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+.fs-card-meta li {
+  font-size: 11.5px;
+  color: var(--fs-grey-700);
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.4;
+}
+.fs-card-meta li i {
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 13px;
+}
+
+/* Icon colour per type */
+.fs-meta-qual i      { color: var(--fs-gold); }
+.fs-meta-supervisor i{ color: #1a6b3a; }
+.fs-meta-ext i       { color: var(--fs-navy-light); }
+.fs-meta-email i     { color: var(--fs-navy-light); }
+.fs-meta-phd-progress{ color: var(--fs-grey-500); font-style: italic; }
+.fs-meta-phd-progress i { color: var(--fs-grey-300); }
+
+/* HEC supervisor meta — styled like FAST CFD's italic label */
+.fs-meta-supervisor {
+  color: #155a2e;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+/* Email link */
+.fs-card-meta .fs-meta-email a {
+  color: var(--fs-navy-light);
+  font-size: 11px;
+  word-break: break-all;
+  transition: color var(--fs-t-fast);
+}
+.fs-card-meta .fs-meta-email a:hover { color: var(--fs-gold); }
+
+
+/* ── Card Actions ───────────────────────────────────────────── */
+/*
+   Two-button row, flush to card bottom.
+   Mirrors FAST CFD: primary filled + secondary outline.
+*/
+.fs-card-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.fs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--fs-font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  line-height: 1;
+  white-space: nowrap;
+  flex: 1;
+  transition:
+    background var(--fs-t-fast),
+    color var(--fs-t-fast),
+    border-color var(--fs-t-fast),
+    transform var(--fs-t-fast),
+    box-shadow var(--fs-t-fast);
+}
+.fs-btn i { font-size: 12px; }
+
+.fs-btn:hover { transform: translateY(-1px); }
+.fs-btn:active{ transform: translateY(0); }
+
+/* Primary — navy fill */
+.fs-btn-primary {
+  background: var(--fs-navy);
+  color: #fff;
+  border-color: var(--fs-navy);
+}
+.fs-btn-primary:hover {
+  background: var(--fs-navy-mid);
+  border-color: var(--fs-navy-mid);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0,33,71,.3);
+}
+
+/* Secondary — navy outline */
+.fs-btn-secondary {
+  background: transparent;
+  color: var(--fs-navy);
+  border-color: var(--fs-grey-200);
+}
+.fs-btn-secondary:hover {
+  background: var(--fs-navy);
+  color: #fff;
+  border-color: var(--fs-navy);
+  box-shadow: 0 3px 10px rgba(0,33,71,.2);
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   FILTER HIDDEN STATE
+   ════════════════════════════════════════════════════════════ */
+.fs-card.fs-hidden {
+  display: none;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   NO RESULTS STATE
+   ════════════════════════════════════════════════════════════ */
+.fs-no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--fs-grey-500);
+  grid-column: 1 / -1;
+}
+.fs-no-results i {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 12px;
+  opacity: .4;
+}
+.fs-no-results p { font-size: 15px; margin: 0; }
+
+
+/* ════════════════════════════════════════════════════════════
+   HEC NOTE
+   ════════════════════════════════════════════════════════════ */
+.fs-hec-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--fs-white);
+  border: 1px solid var(--fs-grey-200);
+  border-left: 4px solid var(--fs-gold);
+  border-radius: var(--fs-card-radius);
+  padding: 16px 20px;
+  margin-top: 48px;
+  font-size: 13px;
+  color: var(--fs-grey-700);
+  line-height: 1.65;
+}
+.fs-hec-note i {
+  color: var(--fs-gold);
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.fs-hec-note a {
+  color: var(--fs-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fs-hec-note a:hover { color: var(--fs-gold); }
+
+
+/* ════════════════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════════════════ */
+.fs-footer {
+  background: #001530;
+  color: rgba(255,255,255,.68);
+  padding: 56px 0 0;
+}
+
+.fs-footer-brand {
+  display: block;
+  font-family: var(--fs-font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.fs-footer-sub {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(255,255,255,.45);
+  margin-bottom: 14px;
+}
+.fs-footer-about {
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0;
+}
+.fs-footer-socials {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+}
+.fs-footer-socials a {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.6);
+  font-size: 15px;
+  transition: background var(--fs-t-fast), color var(--fs-t-fast), border-color var(--fs-t-fast);
+}
+.fs-footer-socials a:hover {
+  background: var(--fs-gold);
+  border-color: var(--fs-gold);
+  color: #fff;
+}
+
+.fs-footer-heading {
+  font-family: var(--fs-font-body);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.85);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.fs-footer a {
+  display: block;
+  font-size: 13px;
+  color: rgba(255,255,255,.6);
+  margin-bottom: 7px;
+  transition: color var(--fs-t-fast);
+}
+.fs-footer a:hover { color: var(--fs-gold-light); }
+
+.fs-footer-contact-item {
+  font-size: 12.5px;
+  color: rgba(255,255,255,.6);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 8px;
+  line-height: 1.55;
+}
+.fs-footer-contact-item i { color: var(--fs-gold-light); flex-shrink: 0; margin-top: 2px; }
+.fs-footer-contact-item a { display: inline; color: rgba(255,255,255,.6); }
+.fs-footer-contact-item a:hover { color: var(--fs-gold-light); }
+
+.fs-footer-bottom {
+  background: rgba(0,0,0,.35);
+  margin-top: 44px;
+  padding: 14px 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,.4);
+}
+.fs-footer-bottom a { display: inline; color: var(--fs-gold-light); font-size: 12px; }
+.fs-footer-bottom a:hover { color: #fff; }
+
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE ADJUSTMENTS
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 991px) {
+  .fs-nav-link  { padding: 14px 16px !important; border-bottom: none; }
+  .fs-nav-cta   { margin: 10px 16px; }
+  .fs-navbar .navbar-collapse {
+    background: #001530;
+    padding: 4px 0 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.32);
+  }
+  .fs-hero-title { font-size: 1.7rem; }
+  .fs-faculty-section { padding: 48px 50px 60px; }
+}
+
+@media (max-width: 767px) {
+  .fs-page-hero { padding: 36px 0 30px; }
+  .fs-hero-title { font-size: 1.45rem; }
+  .fs-hero-sub   { font-size: 13.5px; }
+  .fs-section-title { font-size: 1.5rem; }
+  .fs-filter-bar { gap: 5px; }
+  .fs-filter-btn { font-size: 11.5px; padding: 7px 12px; }
+  .fs-faculty-section { padding: 36px 50px 48px; }
+}
+
+@media (max-width: 480px) {
+  .fs-topbar-links a:not(:first-child) { display: none; }
+  .fs-avatar-initials { font-size: 2rem; }
+  .fs-card-body { padding: 14px 14px 16px; }
+  .fs-card-name { font-size: .85rem; }
+}

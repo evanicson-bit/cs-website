@@ -1,0 +1,179 @@
+/* =========================================================
+   BZU CS FOOTER
+========================================================= */
+
+#main-footer {
+  background: var(--primary-dark);
+  color: rgba(255, 255, 255, 0.72);
+  padding-top: 65px;
+  padding-inline: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========================
+   Footer Brand
+======================== */
+
+.footer-brand {
+  display: block;
+  color: #fff;
+  font-size: 1.2rem;
+  font-family: var(--font-heading);
+  margin-bottom: 8px;
+}
+
+.footer-subtitle {
+  display: block;
+  color: rgba(255,255,255,.55);
+  font-size: 12px;
+  margin-bottom: 18px;
+  letter-spacing: .03em;
+}
+
+.footer-text {
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 0;
+}
+
+/* ========================
+   Footer Titles
+======================== */
+
+#main-footer h6 {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+/* ========================
+   Footer Links
+======================== */
+
+.footer-links a {
+  display: block;
+  color: rgba(255,255,255,.72);
+  font-size: 13px;
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: all .25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent-light);
+  transform: translateX(4px);
+}
+
+/* ========================
+   Social Icons
+======================== */
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.footer-socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .3s ease;
+  text-decoration: none;
+}
+
+.footer-socials a:hover {
+  background: var(--accent-light);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ========================
+   Contact Info
+======================== */
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.footer-contact-item i {
+  color: var(--accent-light);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.footer-contact-item a {
+  display: inline;
+  margin: 0;
+}
+
+/* ========================
+   Bottom Bar
+======================== */
+
+.footer-bottom {
+  margin-top: 55px;
+  padding: 18px 0;
+  background: rgba(0,0,0,.25);
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255,255,255,.55);
+}
+
+.footer-bottom a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+/* ========================
+   Responsive
+======================== */
+
+@media (max-width: 991px) {
+
+  #main-footer {
+    padding-top: 55px;
+  }
+
+  .footer-about {
+    margin-bottom: 10px;
+  }
+
+}
+
+@media (max-width: 576px) {
+
+  #main-footer {
+    text-align: center;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  .footer-contact-item {
+    justify-content: center;
+  }
+
+}
